@@ -66,7 +66,14 @@ p6df::modules::macosx::path::init() {
 p6df::modules::macosx::home::symlinks() {
 
   p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-macosx/share/.cups" "$HOME/.cups"
-  p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-macosx/share/.ssh" "$HOME/.ssh"
+
+  # ~/.ssh must be a real directory, mode 700: private keys are written
+  # there and must never end up inside a repo tree.  Link individual
+  # tracked config files from share/.ssh into it, never the whole
+  # folder.  (none are tracked today)
+  p6_dir_mk "$HOME/.ssh"
+  p6_file_chmod 0700 "$HOME/.ssh"
+
   p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-macosx/share/.iterm2" "$HOME/.iterm2"
   p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-macosx/share/.iterm2_shell_integration.zsh" "$HOME/.iterm2_shell_integration.zsh"
 
