@@ -1,0 +1,5 @@
+# The shell files under share/ are vendored verbatim from iTerm2 (zsh shell
+# integration and the it2* / imgcat utilities, older upstream releases), so
+# they are not linted or edited here; refresh them from upstream instead.
+# This file only covers share/; the rest of the repo is linted normally.
+disable=all
